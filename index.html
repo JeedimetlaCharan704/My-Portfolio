@@ -3,38 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Charan J – B.Tech AI &amp; Data Science student specialising in Machine Learning, Deep Learning, and Full-Stack Development. Internship-ready portfolio." />
-  <meta name="keywords" content="Charan J, AI, Machine Learning, Web Development, Python, Portfolio, B.Tech, Data Science" />
-  <meta name="author" content="Charan J" />
-  <title>Charan J | AI &amp; Data Science Portfolio</title>
+  <meta name="description" content="Jeedimetla Charan (Charan J) — Web3 & Agentic AI Engineer | 5x Hackathon Winner | Founder @ Supernova AI. Building Smart Contracts (Solidity, ERC-4626, Base Sepolia) & Autonomous Multi-Agent AI Systems." />
+  <meta name="keywords" content="Charan J, Jeedimetla Charan, Web3 Engineer, Agentic AI, Solidity, Foundry, ERC-4626, Tokenization, DeFi, LangGraph, Python, FastAPI, Base Sepolia, Portfolio" />
+  <meta name="author" content="Jeedimetla Charan" />
+  <title>Charan J | Web3 &amp; Agentic AI Engineer</title>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Outfit (Display), Inter (Body), JetBrains Mono (Tech Metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="has-custom-cursor">
+
+  <!-- Custom Floating Cursor (Desktop Pointer Devices) -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <!-- ══════════════════════════════════════
-       NAVBAR
+       NAVBAR (Glassmorphism + Active Underline + More Dropdown)
   ══════════════════════════════════════ -->
-  <nav id="navbar" aria-label="Primary navigation">
+  <nav id="navbar" class="glass-nav" aria-label="Primary navigation">
     <div class="nav-inner">
-      <a href="#hero" class="nav-logo" id="nav-logo-link">C<span class="dot-accent">.</span></a>
+      <a href="#hero" class="nav-logo" id="nav-logo-link">
+        C<span class="dot-accent">.</span>
+        <span class="nav-logo-tag">WEB3 × AI</span>
+      </a>
+
       <ul class="nav-links" id="nav-links">
-        <li><a href="#hero"       id="nav-home">Home</a></li>
-        <li><a href="#about"      id="nav-about">About</a></li>
-        <li><a href="#skills"     id="nav-skills">Skills</a></li>
-        <li><a href="#projects"   id="nav-projects">Projects</a></li>
-        <li><a href="#experience" id="nav-exp">Experience</a></li>
-        <li><a href="#contact"    id="nav-contact-link">Contact</a></li>
+        <li><a href="#projects" data-section="projects">Work</a></li>
+        <li><a href="#about" data-section="about">About</a></li>
+        <li><a href="#skills" data-section="skills">Skills</a></li>
+        <li><a href="#experience" data-section="experience">Experience</a></li>
+        <li><a href="#contact" data-section="contact">Contact</a></li>
+        <li class="nav-dropdown" id="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" id="nav-more-btn" aria-expanded="false" aria-haspopup="true">
+            More <i class="fa-solid fa-chevron-down fa-2xs"></i>
+          </button>
+          <div class="nav-dropdown-menu" id="nav-dropdown-menu" role="menu">
+            <a href="#hackathons" role="menuitem"><i class="fa-solid fa-trophy"></i> Hackathons &amp; Events</a>
+            <a href="#certifications" role="menuitem"><i class="fa-solid fa-certificate"></i> Certifications</a>
+            <a href="https://github.com/JeedimetlaCharan704?tab=repositories" target="_blank" rel="noopener" role="menuitem"><i class="fa-brands fa-github"></i> All 57+ Repos</a>
+          </div>
+        </li>
       </ul>
-      <a href="https://www.linkedin.com/in/jeedimetla-charan-089a83339" target="_blank" rel="noopener" class="btn btn-nav" id="btn-nav-cta">Connect With Me</a>
+
+      <div class="nav-actions">
+        <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-nav-ghost" id="btn-nav-resume">
+          <i class="fa-solid fa-file-lines"></i> Resume
+        </a>
+        <a href="https://www.linkedin.com/in/jeedimetla-charan-089a83339" target="_blank" rel="noopener" class="btn btn-nav" id="btn-nav-cta">
+          Connect
+        </a>
+      </div>
+
       <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -44,17 +73,24 @@
   <!-- Mobile overlay menu -->
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <ul>
-      <li><a href="#hero"       id="mob-home"    onclick="closeMenu()">Home</a></li>
-      <li><a href="#about"      id="mob-about"   onclick="closeMenu()">About</a></li>
-      <li><a href="#skills"     id="mob-skills"  onclick="closeMenu()">Skills</a></li>
-      <li><a href="#projects"   id="mob-projects" onclick="closeMenu()">Projects</a></li>
-      <li><a href="#experience" id="mob-exp"     onclick="closeMenu()">Experience</a></li>
-      <li><a href="#contact"    id="mob-contact" onclick="closeMenu()">Contact</a></li>
+      <li><a href="#hero" onclick="closeMenu()">Home</a></li>
+      <li><a href="#projects" onclick="closeMenu()">Work &amp; Projects</a></li>
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+      <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
+      <li><a href="#hackathons" onclick="closeMenu()">Hackathons &amp; Events</a></li>
+      <li><a href="#certifications" onclick="closeMenu()">Certifications</a></li>
+      <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
     </ul>
+    <div class="mobile-menu-cta">
+      <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-primary" onclick="closeMenu()">
+        <i class="fa-solid fa-download"></i> Resume
+      </a>
+    </div>
   </div>
 
   <!-- ══════════════════════════════════════
-       HERO
+       HERO (3-Column: Left Topology | Center Intro | Right Code Box)
   ══════════════════════════════════════ -->
   <section id="hero" aria-label="Hero introduction">
     <div class="hero-bg">
@@ -62,62 +98,115 @@
       <div class="blob blob-2"></div>
       <div class="grid-overlay"></div>
     </div>
-    <div class="hero-content">
-      <div class="hero-badge" id="hero-badge">
-        <span class="pulse-dot"></span> Available for Internship · InAmigos SI58
+    <canvas id="hero-ball-canvas" class="hero-ball-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero-stage">
+      <!-- Left Side: Interactive Network Topology Box -->
+      <div class="hero-side hero-side-left hero-enter">
+        <div class="network-stage surface-panel" id="network-stage">
+          <div class="network-header">
+            <span class="mono-label"><span class="status-dot-blue"></span> NETWORK TOPOLOGY</span>
+            <span class="mono-label" id="network-hint">DON'T DRAG ME OUTSIDE</span>
+          </div>
+          <div class="network-canvas-wrap" id="network-canvas-wrap">
+            <canvas id="hero-network-canvas" aria-label="Interactive 3D polyhedral network"></canvas>
+            <div class="network-dropzone" id="network-dropzone" aria-hidden="true">
+              <div class="dropzone-ring">
+                <i class="fa-solid fa-arrows-to-dot"></i>
+              </div>
+              <strong>Please drop the spin here</strong>
+              <span>Drag the bouncing sphere back inside (or tap here)</span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Profile Image in Hero -->
-      <div class="hero-photo-wrap" id="hero-photo-wrap">
-        <div class="hero-photo-ring">
-          <img
-            src="profile.jpg"
-            alt="Charan J – AI &amp; Data Science Student"
-            class="hero-photo"
-            id="hero-profile-img"
-            loading="eager"
-          />
+      <!-- Center: Clean Prasanna-Style Hero Intro -->
+      <div class="hero-content">
+        <div class="hero-badge hero-enter" id="hero-badge">
+          <span class="pulse-dot"></span> Open to Web3 &amp; Agentic AI Internships · Devcon 8 Alumni
+        </div>
+
+        <!-- Profile Image in Hero -->
+        <div class="hero-photo-wrap hero-enter" id="hero-photo-wrap">
+          <div class="hero-photo-ring">
+            <img
+              src="profile.jpg"
+              alt="Charan J – Web3 &amp; Agentic AI Engineer"
+              class="hero-photo"
+              id="hero-profile-img"
+              loading="eager"
+            />
+          </div>
+        </div>
+
+        <h1 id="hero-name" class="hero-enter">Hi, I'm <span class="text-gradient">Charan J</span></h1>
+        <p class="hero-tagline hero-enter" id="hero-tagline">Web3 &amp; Agentic AI Engineer · 5x Hackathon Winner · Founder @ Supernova AI</p>
+        <p class="hero-sub hero-enter" id="hero-sub">
+          3rd-year B.Tech CSE (Data Science) engineer building invariant-guarded smart contracts (Solidity, ERC-4626, Base Sepolia) and autonomous multi-agent AI systems (Python, LangGraph, FastAPI).
+        </p>
+
+        <div class="hero-actions hero-enter" id="hero-actions">
+          <a href="#contact" class="btn btn-primary" id="btn-contact-hero">
+            <i class="fa-solid fa-envelope"></i> Contact Me
+          </a>
+          <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-resume" id="btn-download-resume">
+            <i class="fa-solid fa-download"></i> Download Resume
+          </a>
+          <a href="#projects" class="btn btn-ghost" id="btn-projects-hero">
+            <i class="fa-solid fa-folder-open"></i> View Projects
+          </a>
+        </div>
+
+        <div class="hero-stats hero-enter" id="hero-stats">
+          <div class="stat">
+            <span class="stat-num">5x</span>
+            <span class="stat-label">Hackathon Winner</span>
+          </div>
+          <div class="divider-v"></div>
+          <div class="stat">
+            <span class="stat-num">57+</span>
+            <span class="stat-label">GitHub Repos</span>
+          </div>
+          <div class="divider-v"></div>
+          <div class="stat">
+            <span class="stat-num">10+</span>
+            <span class="stat-label">Live Demos</span>
+          </div>
+          <div class="divider-v"></div>
+          <div class="stat">
+            <span class="stat-num">7.38</span>
+            <span class="stat-label">CGPA</span>
+          </div>
         </div>
       </div>
 
-      <h1 id="hero-name">Hi, I'm <span class="accent">Charan J</span></h1>
-      <p class="hero-tagline" id="hero-tagline">B.Tech Artificial Intelligence &amp; Data Science</p>
-      <p class="hero-sub" id="hero-sub">
-        Passionate about Artificial Intelligence, Machine Learning, and Full-Stack Development. I enjoy building practical solutions that combine data, software, and real-world impact.
-      </p>
-      <div class="hero-actions" id="hero-actions">
-        <a href="#contact" class="btn btn-primary" id="btn-contact-hero">
-          <i class="fa-solid fa-envelope"></i> Contact Me
-        </a>
-        <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-resume" id="btn-download-resume">
-          <i class="fa-solid fa-download"></i> Download Resume
-        </a>
-        <a href="#projects" class="btn btn-ghost" id="btn-projects-hero">
-          <i class="fa-solid fa-folder-open"></i> View Projects
-        </a>
-      </div>
-      <div class="hero-stats" id="hero-stats">
-        <div class="stat">
-          <span class="stat-num">3</span>
-          <span class="stat-label">Internships</span>
-        </div>
-        <div class="divider-v"></div>
-        <div class="stat">
-          <span class="stat-num">5+</span>
-          <span class="stat-label">Projects</span>
-        </div>
-        <div class="divider-v"></div>
-        <div class="stat">
-          <span class="stat-num">6+</span>
-          <span class="stat-label">Certifications</span>
-        </div>
-        <div class="divider-v"></div>
-        <div class="stat">
-          <span class="stat-num">7.38</span>
-          <span class="stat-label">CGPA</span>
+      <!-- Right Side: Theme-Matched Developer Code Box -->
+      <div class="hero-side hero-side-right hero-enter">
+        <div class="code-window surface-panel" aria-label="Developer profile code snippet">
+          <div class="code-window-bar">
+            <div class="win-dots" aria-hidden="true">
+              <span class="dot-red"></span>
+              <span class="dot-yellow"></span>
+              <span class="dot-green"></span>
+            </div>
+            <span class="mono-label">developer.ts</span>
+          </div>
+          <pre class="code-window-body"><code><span class="c-cmt">// Building blocks</span>
+<span class="c-kw">const</span> <span class="c-var">developer</span> <span class="c-punc">= {</span>
+  <span class="c-key">focus</span><span class="c-punc">:</span> <span class="c-str">"Web3 &amp; Agentic AI"</span><span class="c-punc">,</span>
+  <span class="c-key">languages</span><span class="c-punc">: [</span><span class="c-str">"Solidity"</span><span class="c-punc">,</span> <span class="c-str">"Python"</span><span class="c-punc">,</span> <span class="c-str">"TS"</span><span class="c-punc">],</span>
+  <span class="c-key">interests</span><span class="c-punc">: [</span>
+    <span class="c-str">"Smart contract security"</span><span class="c-punc">,</span>
+    <span class="c-str">"Tokenized DeFi &amp; RWA"</span><span class="c-punc">,</span>
+    <span class="c-str">"Autonomous AI agents"</span>
+  <span class="c-punc">],</span>
+  <span class="c-key">mindset</span><span class="c-punc">:</span> <span class="c-str">"Build. Test. Improve."</span>
+<span class="c-punc">};</span></code></pre>
         </div>
       </div>
     </div>
+
     <div class="hero-scroll" aria-label="Scroll indicator">
       <span>Scroll</span>
       <div class="scroll-line"></div>
@@ -130,48 +219,44 @@
   <section id="about" class="section" aria-label="About me">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">Who I Am</span>
+        <span class="eyebrow">01 · WHO I AM</span>
         <h2 class="section-title">About Me</h2>
       </div>
+
       <div class="about-grid">
         <div class="about-visual reveal">
           <div class="avatar-ring">
             <div class="avatar-inner">
-              <img
-                src="profile.jpg"
-                alt="Charan J"
-                class="about-profile-img"
-                id="about-profile-img"
-                loading="lazy"
-              />
+              <img src="profile.jpg" alt="Jeedimetla Charan" class="about-profile-img" id="about-profile-img" loading="lazy" />
             </div>
           </div>
-          <div class="floating-chip chip-1"><i class="fa-solid fa-robot"></i> AI / ML</div>
-          <div class="floating-chip chip-2"><i class="fa-solid fa-brain"></i> Deep Learning</div>
-          <div class="floating-chip chip-3"><i class="fa-solid fa-code"></i> Full-Stack</div>
+          <div class="floating-chip chip-1"><i class="fa-solid fa-cubes"></i> Solidity &amp; ERC-4626</div>
+          <div class="floating-chip chip-2"><i class="fa-solid fa-robot"></i> LangGraph Agents</div>
+          <div class="floating-chip chip-3"><i class="fa-solid fa-shield-halved"></i> Invariant Guardrails</div>
         </div>
+
         <div class="about-text reveal">
           <p class="about-lead">
-            I'm a <strong>B.Tech Artificial Intelligence and Data Science</strong> student at Aurora Deemed To Be University (2024–2028), passionate about building intelligent, data-driven systems.
+            I engineer <strong>decentralized protocols</strong> and <strong>autonomous AI systems</strong>—bridging invariant-safe smart contracts with tool-calling agent swarms that reason over live data and execute on-chain.
           </p>
           <p>
-            My expertise spans <strong>Machine Learning, Deep Learning, NLP, and Computer Vision</strong> on the AI side, and <strong>React.js, Node.js, FastAPI, and MongoDB</strong> on the engineering side. I've completed three ML internships and built projects ranging from speech emotion recognition to AI-powered job-matching platforms.
+            Currently a 3rd-year <strong>B.Tech CSE (Data Science)</strong> student at Aurora Deemed To Be University (2024–2028), I founded <strong>Supernova AI</strong>, completed three applied Machine Learning internships, attended <strong>Devcon 8 Mumbai</strong>, and shipped production-deployed Web3 and AI systems across Base Sepolia, AWS Bedrock, and Vercel.
           </p>
 
-          <!-- Career Objective -->
           <div class="objective-box">
             <i class="fa-solid fa-bullseye objective-icon"></i>
             <div>
-              <h4>Career Objective</h4>
-              <p>To secure a challenging role as an AI/ML Engineer and contribute to building scalable, real-world solutions that create meaningful impact through the intersection of data science and software engineering.</p>
+              <h4>Engineering Focus &amp; Career Direction</h4>
+              <p>Targeting high-ownership internships in <strong>Smart Contracts, RWA Tokenization (ERC-4626), and Agentic AI Systems</strong>—shipping auditable, self-correcting infrastructure where deterministic blockchain rails meet autonomous intelligence.</p>
             </div>
           </div>
 
           <div class="about-highlights">
-            <div class="highlight"><i class="fa-solid fa-microchip"></i><span>AI &amp; ML</span></div>
-            <div class="highlight"><i class="fa-solid fa-globe"></i><span>Full-Stack Dev</span></div>
-            <div class="highlight"><i class="fa-solid fa-chart-bar"></i><span>Data Science</span></div>
-            <div class="highlight"><i class="fa-solid fa-graduation-cap"></i><span>CGPA 7.38</span></div>
+            <span class="glow-pill"><i class="fa-solid fa-code-branch"></i> Web3 &amp; Tokenization</span>
+            <span class="glow-pill"><i class="fa-solid fa-microchip"></i> Agentic AI Systems</span>
+            <span class="glow-pill"><i class="fa-solid fa-trophy"></i> 5x Hackathon Winner</span>
+            <span class="glow-pill"><i class="fa-solid fa-rocket"></i> Founder @ Supernova AI</span>
+            <span class="glow-pill active-pill"><span class="pulse-dot"></span> Open to Internships</span>
           </div>
         </div>
       </div>
@@ -179,357 +264,737 @@
   </section>
 
   <!-- ══════════════════════════════════════
-       SKILLS
+       SKILLS (Interactive Hover Preview + Marquee Ticker)
   ══════════════════════════════════════ -->
   <section id="skills" class="section section-alt" aria-label="Skills">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">What I Know</span>
+        <span class="eyebrow">02 · STACK &amp; CAPABILITIES</span>
         <h2 class="section-title">Skills &amp; Technologies</h2>
+        <p class="section-desc">Hover, tap, or focus any technology below to inspect how I apply it in shipped builds.</p>
       </div>
+
+      <!-- Interactive Inspector Panel (tau-inspired) -->
+      <div class="skill-inspector surface-panel reveal" id="skill-inspector" aria-live="polite">
+        <div class="inspector-top">
+          <span class="eyebrow">CURRENTLY INSPECTING</span>
+          <span class="inspector-badge" id="inspector-category">Interactive Stack</span>
+        </div>
+        <div class="inspector-body">
+          <h3 id="inspector-title">Pick a technology below</h3>
+          <p id="inspector-note">Hover or click any skill pill to read how I use it across Web3 smart contracts, DeFAI terminals, and autonomous AI systems.</p>
+        </div>
+      </div>
+
       <div class="skills-columns">
-
-        <div class="skill-group reveal">
-          <h3 class="skill-group-title"><i class="fa-solid fa-terminal"></i> Languages</h3>
+        <!-- Column 1: Blockchain & Tokenization -->
+        <div class="skill-group surface-card reveal">
+          <h3 class="skill-group-title"><i class="fa-solid fa-link"></i> Blockchain &amp; Tokenization</h3>
           <div class="skill-tags">
-            <span class="tag tag-blue"><i class="fa-brands fa-python"></i> Python</span>
-            <span class="tag tag-orange"><i class="fa-brands fa-java"></i> Java</span>
-            <span class="tag tag-yellow"><i class="fa-brands fa-js"></i> JavaScript</span>
-            <span class="tag tag-purple">🗄️ SQL</span>
-            <span class="tag tag-rose"><i class="fa-brands fa-php"></i> PHP</span>
-            <span class="tag tag-gray"><i class="fa-solid fa-code"></i> HTML / CSS</span>
+            <button type="button" class="skill-pill" data-cat="Web3 Primary" data-note="Writing gas-aware, security-hardened smart contracts and vault architectures.">Solidity</button>
+            <button type="button" class="skill-pill" data-cat="Web3 Testing" data-note="Fuzz testing, invariant verification, and mainnet fork simulation via Forge & Anvil.">Foundry</button>
+            <button type="button" class="skill-pill" data-cat="Tokenization" data-note="Tokenized yield & rebalancing vaults with on-chain invariant guardrails (AegisVault).">ERC-4626</button>
+            <button type="button" class="skill-pill" data-cat="Account Abstraction" data-note="Smart account execution patterns integrated into on-chain risk & agent terminals.">ERC-4337</button>
+            <button type="button" class="skill-pill" data-cat="L2 Deployment" data-note="Live smart contract deployment, provenance logging, and DeFAI execution on Base L2.">Base Sepolia</button>
+            <button type="button" class="skill-pill" data-cat="Web3 SDK" data-note="Type-safe contract reads/writes and wallet connection flows in Next.js/TS apps.">Viem &amp; Wagmi</button>
+            <button type="button" class="skill-pill" data-cat="Security" data-note="Deep learning transaction phishing/drainer detection & Checks-Effects-Interactions.">Smart Contract Security</button>
           </div>
         </div>
 
-        <div class="skill-group reveal">
-          <h3 class="skill-group-title"><i class="fa-solid fa-layer-group"></i> Web &amp; Frameworks</h3>
+        <!-- Column 2: Agentic AI & Data Science -->
+        <div class="skill-group surface-card reveal">
+          <h3 class="skill-group-title"><i class="fa-solid fa-brain"></i> Agentic AI &amp; ML</h3>
           <div class="skill-tags">
-            <span class="tag tag-cyan"><i class="fa-brands fa-react"></i> React.js</span>
-            <span class="tag tag-green"><i class="fa-brands fa-node-js"></i> Node.js</span>
-            <span class="tag tag-indigo">⚡ FastAPI</span>
-            <span class="tag tag-teal"><i class="fa-solid fa-database"></i> MongoDB</span>
-            <span class="tag tag-blue">🐬 MySQL</span>
-            <span class="tag tag-violet">🔌 APIs</span>
+            <button type="button" class="skill-pill" data-cat="AI Orchestration" data-note="Stateful cyclic agent graphs, tool-calling loops, and multi-agent handoffs.">LangGraph</button>
+            <button type="button" class="skill-pill" data-cat="Core Language" data-note="Primary runtime for multi-agent swarms, FastAPI backends, and ML/DL pipelines.">Python</button>
+            <button type="button" class="skill-pill" data-cat="Cloud Governance" data-note="Defense-in-depth agent boundaries using Amazon Bedrock AgentCore + Cedar policies.">Bedrock &amp; Cedar</button>
+            <button type="button" class="skill-pill" data-cat="Deep Learning" data-note="PyTorch neural networks, embeddings, and anomaly detection (ChainGuard AI).">PyTorch &amp; DL</button>
+            <button type="button" class="skill-pill" data-cat="Inference & Eval" data-note="Fast inference orchestration with Groq, Gemini, Isolation Forest, and LLM evals.">Groq / Gemini / Evals</button>
+            <button type="button" class="skill-pill" data-cat="Data Warehousing" data-note="Analytical star schemas, DuckDB OLAP queries, and on-chain risk data mining.">DuckDB &amp; DWDM</button>
+            <button type="button" class="skill-pill" data-cat="Vision & Voice" data-note="YOLOv11 + SAM 2 visual inspection (AegisVision) and Web Speech voice agents.">CV &amp; Voice AI</button>
           </div>
         </div>
 
-        <div class="skill-group reveal">
-          <h3 class="skill-group-title"><i class="fa-solid fa-brain"></i> AI / ML Libraries</h3>
+        <!-- Column 3: Full-Stack, Cloud & Tooling -->
+        <div class="skill-group surface-card reveal">
+          <h3 class="skill-group-title"><i class="fa-solid fa-layer-group"></i> Full-Stack &amp; Infra</h3>
           <div class="skill-tags">
-            <span class="tag tag-violet">scikit-learn</span>
-            <span class="tag tag-orange">XGBoost</span>
-            <span class="tag tag-amber">TensorFlow</span>
-            <span class="tag tag-rose">PyTorch</span>
-            <span class="tag tag-teal">OpenCV</span>
-            <span class="tag tag-blue">Pandas</span>
-            <span class="tag tag-green">NumPy</span>
+            <button type="button" class="skill-pill" data-cat="Frontend" data-note="Type-safe interfaces for DeFAI terminals, audit dashboards, and Supernova AI.">TypeScript &amp; Next.js</button>
+            <button type="button" class="skill-pill" data-cat="Backend APIs" data-note="High-concurrency async APIs powering agent pipelines and real-time telemetry.">FastAPI</button>
+            <button type="button" class="skill-pill" data-cat="UI & Motion" data-note="Component-driven responsive layouts with Tailwind CSS and hardware-accelerated motion.">React &amp; Tailwind</button>
+            <button type="button" class="skill-pill" data-cat="Databases" data-note="Relational and document storage across PostgreSQL, MongoDB, Supabase, and SQL.">PostgreSQL &amp; MongoDB</button>
+            <button type="button" class="skill-pill" data-cat="Cloud & DevSecOps" data-note="Containerized deployments on Vercel, Google Cloud Run, Docker, and GitHub Actions.">Docker &amp; Cloud Run</button>
+            <button type="button" class="skill-pill" data-cat="AR & Specialized" data-note="Snap SPECS AR glasses development using Lens Studio 5.25.1 & MCP tooling (BeatCPR).">Lens Studio / AR</button>
+            <button type="button" class="skill-pill" data-cat="Workflow" data-note="Version control, CI pipelines, automated testing, and technical architecture docs.">Git &amp; CI/CD</button>
           </div>
         </div>
+      </div>
 
-        <div class="skill-group reveal">
-          <h3 class="skill-group-title"><i class="fa-solid fa-robot"></i> AI Domains</h3>
-          <div class="skill-tags">
-            <span class="tag tag-violet">🤖 Machine Learning</span>
-            <span class="tag tag-rose">🧠 Deep Learning</span>
-            <span class="tag tag-amber">💬 NLP</span>
-            <span class="tag tag-sky">👁 Computer Vision</span>
-            <span class="tag tag-indigo">🔮 LLM Evaluation</span>
-            <span class="tag tag-green">✏️ Prompt Engineering</span>
-          </div>
+      <!-- Infinite Marquee Ticker (tau-inspired) -->
+      <div class="marquee-wrap reveal" aria-label="Technology ticker">
+        <div class="marquee-track">
+          <span>SOLIDITY</span><span class="m-sep">/</span>
+          <span>FOUNDRY</span><span class="m-sep">/</span>
+          <span>ERC-4626</span><span class="m-sep">/</span>
+          <span>ERC-4337</span><span class="m-sep">/</span>
+          <span>BASE SEPOLIA</span><span class="m-sep">/</span>
+          <span>LANGGRAPH</span><span class="m-sep">/</span>
+          <span>PYTHON</span><span class="m-sep">/</span>
+          <span>FASTAPI</span><span class="m-sep">/</span>
+          <span>TYPESCRIPT</span><span class="m-sep">/</span>
+          <span>NEXT.JS</span><span class="m-sep">/</span>
+          <span>VIEM &amp; WAGMI</span><span class="m-sep">/</span>
+          <span>PYTORCH</span><span class="m-sep">/</span>
+          <span>DUCKDB</span><span class="m-sep">/</span>
+          <span>AWS BEDROCK</span><span class="m-sep">/</span>
+          <span>DOCKER</span><span class="m-sep">/</span>
+          <!-- Duplicate for seamless loop -->
+          <span>SOLIDITY</span><span class="m-sep">/</span>
+          <span>FOUNDRY</span><span class="m-sep">/</span>
+          <span>ERC-4626</span><span class="m-sep">/</span>
+          <span>ERC-4337</span><span class="m-sep">/</span>
+          <span>BASE SEPOLIA</span><span class="m-sep">/</span>
+          <span>LANGGRAPH</span><span class="m-sep">/</span>
+          <span>PYTHON</span><span class="m-sep">/</span>
+          <span>FASTAPI</span><span class="m-sep">/</span>
+          <span>TYPESCRIPT</span><span class="m-sep">/</span>
+          <span>NEXT.JS</span><span class="m-sep">/</span>
+          <span>VIEM &amp; WAGMI</span><span class="m-sep">/</span>
+          <span>PYTORCH</span><span class="m-sep">/</span>
+          <span>DUCKDB</span><span class="m-sep">/</span>
+          <span>AWS BEDROCK</span><span class="m-sep">/</span>
+          <span>DOCKER</span><span class="m-sep">/</span>
         </div>
-
-        <div class="skill-group reveal">
-          <h3 class="skill-group-title"><i class="fa-solid fa-wrench"></i> Tools &amp; DevOps</h3>
-          <div class="skill-tags">
-            <span class="tag tag-gray"><i class="fa-brands fa-git-alt"></i> Git</span>
-            <span class="tag tag-dark"><i class="fa-brands fa-github"></i> GitHub</span>
-            <span class="tag tag-blue">Frontend Dev</span>
-            <span class="tag tag-green">Backend Dev</span>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
 
   <!-- ══════════════════════════════════════
-       PROJECTS
+       PROJECTS (Filterable 2-Column Grid + Gradient Borders + Modal)
   ══════════════════════════════════════ -->
   <section id="projects" class="section" aria-label="Projects">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">What I've Built</span>
-        <h2 class="section-title">Projects</h2>
-        <p class="section-desc">A selection of real-world projects combining AI, data science, and software engineering.</p>
+        <span class="eyebrow">03 · PROOF OF WORK</span>
+        <h2 class="section-title">Featured Builds</h2>
+        <p class="section-desc">Production-deployed Web3 protocols, tokenized vaults, and autonomous agentic systems shipped across Base Sepolia, AWS, and Vercel.</p>
       </div>
-      <div class="projects-grid">
 
-        <!-- Project 1 -->
-        <div class="project-card reveal" id="proj-campus">
-          <div class="proj-header">
-            <div class="proj-icon bg-blue"><i class="fa-solid fa-building-columns"></i></div>
-            <div class="proj-badges">
-              <span class="proj-badge">Full-Stack</span>
-              <span class="proj-badge">Node.js</span>
-              <span class="proj-badge">Socket.IO</span>
+      <!-- Filter Pills -->
+      <div class="project-filters reveal" role="tablist" aria-label="Filter projects by domain">
+        <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Featured (8)</button>
+        <button type="button" class="filter-pill" data-filter="web3" role="tab" aria-selected="false">Web3 &amp; Tokenization</button>
+        <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false">Agentic AI &amp; Cloud</button>
+        <button type="button" class="filter-pill" data-filter="hackathon" role="tab" aria-selected="false">Hackathons &amp; AR</button>
+      </div>
+
+      <!-- 2-Column Featured Grid -->
+      <div class="projects-grid" id="projects-grid">
+
+        <!-- 1. AegisVault -->
+        <article class="project-card gradient-border reveal" data-category="web3 ai">
+          <div class="proj-visual proj-vis-blue">
+            <div class="proj-vis-grid"></div>
+            <div class="proj-vis-badge"><span class="pulse-dot"></span> BASE SEPOLIA // ERC-4626</div>
+            <div class="proj-vis-diagram">
+              <span>Vault</span><i class="fa-solid fa-arrow-right"></i><span>Sentinel</span><i class="fa-solid fa-arrow-right"></i><span>Rebalance</span>
             </div>
           </div>
-          <h3 class="proj-title">Campus Management System</h3>
-          <p class="proj-desc">A full-stack academic platform with role-based portals for admins, faculty, and students. Features multi-tier approval workflows, real-time attendance tracking, performance dashboards, and automated notifications using Socket.IO.</p>
-          <a href="https://github.com/JeedimetlaCharan704/Campus-Management-System" target="_blank" rel="noopener" class="proj-link" id="proj-campus-link">
-            <i class="fa-brands fa-github"></i> View on GitHub <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i>
-          </a>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="project-card reveal" id="proj-emotion">
-          <div class="proj-header">
-            <div class="proj-icon bg-violet"><i class="fa-solid fa-microphone-lines"></i></div>
-            <div class="proj-badges">
-              <span class="proj-badge">NLP</span>
-              <span class="proj-badge">Python</span>
-              <span class="proj-badge">MFCC</span>
+          <div class="proj-body">
+            <div class="proj-meta-row">
+              <span class="proj-category-tag">Tokenized DeFi Vault</span>
+              <div class="proj-badges">
+                <span class="proj-badge">Solidity</span>
+                <span class="proj-badge">ERC-4626</span>
+                <span class="proj-badge">Base Sepolia</span>
+              </div>
+            </div>
+            <h3 class="proj-title">AegisVault (SentinEL-4626)</h3>
+            <p class="proj-desc">Autonomous Threat-Sentinel &amp; Dynamic Rebalancing Engine for tokenized ERC-4626 vaults with enforced on-chain invariant guardrails.</p>
+            <div class="proj-actions">
+              <a href="https://aegis-vault-blush.vercel.app" target="_blank" rel="noopener" class="proj-link proj-link-primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
+              <a href="https://github.com/JeedimetlaCharan704/AegisVault" target="_blank" rel="noopener" class="proj-link">
+                <i class="fa-brands fa-github"></i> Code
+              </a>
             </div>
           </div>
-          <h3 class="proj-title">Emotion Recognition from Speech</h3>
-          <p class="proj-desc">A speech emotion recognition system using MFCC and spectral audio features. Benchmarked multiple classifiers including SVM, Random Forest, and MLP to evaluate accuracy and generalisation across emotional speech datasets.</p>
-          <a href="https://github.com/JeedimetlaCharan704/Human-Emotion-Detection-From-Voice" target="_blank" rel="noopener" class="proj-link" id="proj-emotion-link">
-            <i class="fa-brands fa-github"></i> View on GitHub <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i>
-          </a>
-        </div>
+        </article>
 
-        <!-- Project 3 -->
-        <div class="project-card reveal" id="proj-disease">
-          <div class="proj-header">
-            <div class="proj-icon bg-teal"><i class="fa-solid fa-stethoscope"></i></div>
-            <div class="proj-badges">
-              <span class="proj-badge">ML</span>
-              <span class="proj-badge">Classification</span>
-              <span class="proj-badge">scikit-learn</span>
+        <!-- 2. AegisPilot Terminal -->
+        <article class="project-card gradient-border reveal" data-category="web3 ai">
+          <div class="proj-visual proj-vis-indigo">
+            <div class="proj-vis-grid"></div>
+            <div class="proj-vis-badge"><span class="pulse-dot"></span> DEFAI TERMINAL // L2</div>
+            <div class="proj-vis-diagram">
+              <span>Intent</span><i class="fa-solid fa-arrow-right"></i><span>Multi-Agent</span><i class="fa-solid fa-arrow-right"></i><span>Tx Guard</span>
             </div>
           </div>
-          <h3 class="proj-title">Disease Prediction from Medical Data</h3>
-          <p class="proj-desc">A medical data classification project applying feature scaling, outlier removal, and systematic model comparison across multiple ML algorithms to achieve strong predictive performance on clinical datasets.</p>
-          <a href="https://github.com/JeedimetlaCharan704/Disease-Prediction-from-Medical-Data" target="_blank" rel="noopener" class="proj-link" id="proj-disease-link">
-            <i class="fa-brands fa-github"></i> View on GitHub <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i>
-          </a>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="project-card reveal" id="proj-ai-job">
-          <div class="proj-header">
-            <div class="proj-icon bg-rose"><i class="fa-solid fa-briefcase"></i></div>
-            <div class="proj-badges">
-              <span class="proj-badge">NLP</span>
-              <span class="proj-badge">AI</span>
-              <span class="proj-badge">Python</span>
+          <div class="proj-body">
+            <div class="proj-meta-row">
+              <span class="proj-category-tag">DeFAI Execution</span>
+              <div class="proj-badges">
+                <span class="proj-badge">TypeScript</span>
+                <span class="proj-badge">Multi-Agent</span>
+                <span class="proj-badge">Base Sepolia</span>
+              </div>
+            </div>
+            <h3 class="proj-title">AegisPilot Terminal</h3>
+            <p class="proj-desc">Autonomous multi-agent intent-to-execution DeFAI terminal that parses natural-language financial intents and simulates transactions behind invariant guardrails.</p>
+            <div class="proj-actions">
+              <a href="https://frontend-ruddy-five-1nndrqkwfl.vercel.app" target="_blank" rel="noopener" class="proj-link proj-link-primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
+              <a href="https://github.com/JeedimetlaCharan704/aegispilot-terminal" target="_blank" rel="noopener" class="proj-link">
+                <i class="fa-brands fa-github"></i> Code
+              </a>
             </div>
           </div>
-          <h3 class="proj-title">AI-Driven Skill-to-Employment Mapping</h3>
-          <p class="proj-desc">A resume-to-job-matching platform leveraging NLP-based skill extraction and a weighted scoring algorithm to map candidates' competencies to relevant job roles with ranked recommendations.</p>
-          <a href="https://github.com/JeedimetlaCharan704/AI-Career-Mentor" target="_blank" rel="noopener" class="proj-link" id="proj-job-link">
-            <i class="fa-brands fa-github"></i> View on GitHub <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i>
-          </a>
-        </div>
+        </article>
 
-        <!-- Project 5 -->
-        <div class="project-card reveal" id="proj-tree">
-          <div class="proj-header">
-            <div class="proj-icon bg-amber"><i class="fa-solid fa-tree"></i></div>
-            <div class="proj-badges">
-              <span class="proj-badge">ML</span>
-              <span class="proj-badge">Classification</span>
-              <span class="proj-badge">Python</span>
+        <!-- 3. AegisTruth -->
+        <article class="project-card gradient-border reveal" data-category="web3 ai">
+          <div class="proj-visual proj-vis-teal">
+            <div class="proj-vis-grid"></div>
+            <div class="proj-vis-badge"><span class="pulse-dot"></span> ON-CHAIN PROVENANCE</div>
+            <div class="proj-vis-diagram">
+              <span>Forensics</span><i class="fa-solid fa-arrow-right"></i><span>DWDM</span><i class="fa-solid fa-arrow-right"></i><span>Base L2</span>
             </div>
           </div>
-          <h3 class="proj-title">Decision Trees / Random Forest</h3>
-          <p class="proj-desc">A focused machine learning project implementing and evaluating tree-based classifiers. Compares Decision Tree and Random Forest models across multiple datasets with performance visualisation and tuning.</p>
-          <a href="https://github.com/JeedimetlaCharan704/Decision-Trees-Random-Forest" target="_blank" rel="noopener" class="proj-link" id="proj-tree-link">
-            <i class="fa-brands fa-github"></i> View on GitHub <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i>
-          </a>
-        </div>
+          <div class="proj-body">
+            <div class="proj-meta-row">
+              <span class="proj-category-tag">Web3 × Data Mining</span>
+              <div class="proj-badges">
+                <span class="proj-badge">Python</span>
+                <span class="proj-badge">GenAI</span>
+                <span class="proj-badge">Base Sepolia</span>
+              </div>
+            </div>
+            <h3 class="proj-title">AegisTruth Protocol</h3>
+            <p class="proj-desc">Autonomous multi-modal misinformation forensics engine and immutable on-chain media provenance protocol combining DWDM analytics, GenAI, and Base Sepolia.</p>
+            <div class="proj-actions">
+              <a href="https://aegis-truth.vercel.app" target="_blank" rel="noopener" class="proj-link proj-link-primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
+              <a href="https://github.com/JeedimetlaCharan704/aegis-truth" target="_blank" rel="noopener" class="proj-link">
+                <i class="fa-brands fa-github"></i> Code
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. ChainGuard AI -->
+        <article class="project-card gradient-border reveal" data-category="web3 ai">
+          <div class="proj-visual proj-vis-violet">
+            <div class="proj-vis-grid"></div>
+            <div class="proj-vis-badge"><span class="pulse-dot"></span> ETHEREUM SECURITY</div>
+            <div class="proj-vis-diagram">
+              <span>Tx Graph</span><i class="fa-solid fa-arrow-right"></i><span>Deep Learning</span><i class="fa-solid fa-arrow-right"></i><span>Risk Score</span>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta-row">
+              <span class="proj-category-tag">On-Chain Security</span>
+              <div class="proj-badges">
+                <span class="proj-badge">Ethereum</span>
+                <span class="proj-badge">Deep Learning</span>
+                <span class="proj-badge">Fraud Detection</span>
+              </div>
+            </div>
+            <h3 class="proj-title">ChainGuard AI</h3>
+            <p class="proj-desc">Deep learning-powered Ethereum transaction security system engineered to detect phishing signatures, malicious approvals, and wallet drainers pre-execution.</p>
+            <div class="proj-actions">
+              <a href="https://chainguard-ai-drab.vercel.app" target="_blank" rel="noopener" class="proj-link proj-link-primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
+              <a href="https://github.com/JeedimetlaCharan704/ChainGuard-AI-" target="_blank" rel="noopener" class="proj-link">
+                <i class="fa-brands fa-github"></i> Code
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. AegisVision -->
+        <article class="project-card gradient-border reveal" data-category="web3 ai">
+          <div class="proj-visual proj-vis-sky">
+            <div class="proj-vis-grid"></div>
+            <div class="proj-vis-badge"><span class="pulse-dot"></span> CV × SMART CONTRACTS</div>
+            <div class="proj-vis-diagram">
+              <span>YOLOv11 + SAM 2</span><i class="fa-solid fa-arrow-right"></i><span>Agent</span><i class="fa-solid fa-arrow-right"></i><span>Escrow</span>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta-row">
+              <span class="proj-category-tag">Verifiable Settlement</span>
+              <div class="proj-badges">
+                <span class="proj-badge">YOLOv11 + SAM 2</span>
+                <span class="proj-badge">Agents</span>
+                <span class="proj-badge">Base Sepolia</span>
+              </div>
+            </div>
+            <h3 class="proj-title">AegisVision</h3>
+            <p class="proj-desc">Autonomous multi-agent visual inspection and verifiable smart contract settlement protocol bridging computer vision outputs with trustless on-chain payouts.</p>
+            <div class="proj-actions">
+              <a href="https://aegis-vision-eta.vercel.app" target="_blank" rel="noopener" class="proj-link proj-link-primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
+              <a href="https://github.com/JeedimetlaCharan704/aegis-vision" target="_blank" rel="noopener" class="proj-link">
+                <i class="fa-brands fa-github"></i> Code
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. RefillGate -->
+        <article class="project-card gradient-border reveal" data-category="ai">
+          <div class="proj-visual proj-vis-emerald">
+            <div class="proj-vis-grid"></div>
+            <div class="proj-vis-badge"><span class="pulse-dot"></span> DEFENSE-IN-DEPTH AI</div>
+            <div class="proj-vis-diagram">
+              <span>Bedrock</span><i class="fa-solid fa-arrow-right"></i><span>Cedar Policy</span><i class="fa-solid fa-arrow-right"></i><span>Verified</span>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta-row">
+              <span class="proj-category-tag">Agent Governance</span>
+              <div class="proj-badges">
+                <span class="proj-badge">Python</span>
+                <span class="proj-badge">Bedrock AgentCore</span>
+                <span class="proj-badge">Cedar</span>
+              </div>
+            </div>
+            <h3 class="proj-title">RefillGate</h3>
+            <p class="proj-desc">Defense-in-depth pharmacy refill agent built on Amazon Bedrock AgentCore + Cedar policies + Guardrails—structurally unable to alter prescriptions under adversarial prompts.</p>
+            <div class="proj-actions">
+              <a href="https://refillgate.vercel.app" target="_blank" rel="noopener" class="proj-link proj-link-primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
+              <a href="https://github.com/JeedimetlaCharan704/refillgate" target="_blank" rel="noopener" class="proj-link">
+                <i class="fa-brands fa-github"></i> Code
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. MarketPilot AI -->
+        <article class="project-card gradient-border reveal" data-category="ai hackathon">
+          <div class="proj-visual proj-vis-amber">
+            <div class="proj-vis-grid"></div>
+            <div class="proj-vis-badge"><span class="pulse-dot"></span> BUILD IN CAFÉ 2026</div>
+            <div class="proj-vis-diagram">
+              <span>Audit</span><i class="fa-solid fa-arrow-right"></i><span>Voice Demo</span><i class="fa-solid fa-arrow-right"></i><span>Notion CRM</span>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta-row">
+              <span class="proj-category-tag">Hackathon Automation</span>
+              <div class="proj-badges">
+                <span class="proj-badge">FastAPI</span>
+                <span class="proj-badge">Gemini + Groq</span>
+                <span class="proj-badge">Web Speech</span>
+              </div>
+            </div>
+            <h3 class="proj-title">MarketPilot AI</h3>
+            <p class="proj-desc">Autonomous marketing agent that audits local businesses, builds live demo sites with in-browser voice callers, drafts Telugu/Hindi/Marathi outreach, and streams leads to Notion.</p>
+            <div class="proj-actions">
+              <a href="https://prototype-ashy-chi-38.vercel.app" target="_blank" rel="noopener" class="proj-link proj-link-primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
+              <a href="https://github.com/JeedimetlaCharan704/Market_Pilot-Ai" target="_blank" rel="noopener" class="proj-link">
+                <i class="fa-brands fa-github"></i> Code
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. BeatCPR -->
+        <article class="project-card gradient-border reveal" data-category="hackathon">
+          <div class="proj-visual proj-vis-slate">
+            <div class="proj-vis-grid"></div>
+            <div class="proj-vis-badge"><span class="pulse-dot"></span> SNAP SPECS // AR GLASSES</div>
+            <div class="proj-vis-diagram">
+              <span>AR HUD</span><i class="fa-solid fa-arrow-right"></i><span>Cadence</span><i class="fa-solid fa-arrow-right"></i><span>Hands-Free</span>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta-row">
+              <span class="proj-category-tag">Spatial AR Hackathon</span>
+              <div class="proj-badges">
+                <span class="proj-badge">TypeScript</span>
+                <span class="proj-badge">Lens Studio</span>
+                <span class="proj-badge">Snap SPECS</span>
+              </div>
+            </div>
+            <h3 class="proj-title">BeatCPR</h3>
+            <p class="proj-desc">Hands-free augmented reality CPR cadence practice coach built for Snap SPECS AR glasses in Lens Studio 5.25.1 with CI-tested TypeScript architecture.</p>
+            <div class="proj-actions">
+              <a href="https://jeedimetlacharan704.github.io/BeatCPR/" target="_blank" rel="noopener" class="proj-link proj-link-primary">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
+              <a href="https://github.com/JeedimetlaCharan704/BeatCPR" target="_blank" rel="noopener" class="proj-link">
+                <i class="fa-brands fa-github"></i> Code
+              </a>
+            </div>
+          </div>
+        </article>
 
       </div>
+
+      <!-- Compact Additional Systems Strip -->
+      <div class="more-builds surface-panel reveal">
+        <div class="more-builds-head">
+          <div>
+            <span class="eyebrow">ADDITIONAL DEPLOYMENTS</span>
+            <h3>More Shipped Systems on GitHub</h3>
+          </div>
+          <a href="https://github.com/JeedimetlaCharan704?tab=repositories" target="_blank" rel="noopener" class="proj-link">
+            Explore All 57 Repos <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="mini-builds-grid">
+          <a href="https://neuroops-duo.vercel.app" target="_blank" rel="noopener" class="mini-build-chip">
+            <strong>NeuroOps Duo</strong>
+            <span>9-Stage DevSecOps Engine · Cloud Run</span>
+          </a>
+          <a href="https://aegis-terminal-vercel.vercel.app" target="_blank" rel="noopener" class="mini-build-chip">
+            <strong>Aegis DWDM Agent</strong>
+            <span>DuckDB OLAP · ERC-4337 · Isolation Forest</span>
+          </a>
+          <a href="https://chronotrace-ai.vercel.app" target="_blank" rel="noopener" class="mini-build-chip">
+            <strong>ChronoTrace AI</strong>
+            <span>Video-to-Bug Archaeology · Next.js 15</span>
+          </a>
+          <a href="https://aegis-ops-v2.vercel.app" target="_blank" rel="noopener" class="mini-build-chip">
+            <strong>AegisOps v2</strong>
+            <span>Cloud SRE Agent · S3 + Strands + Bedrock</span>
+          </a>
+          <a href="https://supernova-ai-one.vercel.app" target="_blank" rel="noopener" class="mini-build-chip">
+            <strong>Supernova AI</strong>
+            <span>Agency Web Platform · React + TS</span>
+          </a>
+          <a href="https://fin-pilot-personal-finance-decision.vercel.app" target="_blank" rel="noopener" class="mini-build-chip">
+            <strong>FinPilot Agent</strong>
+            <span>Personal Finance Agent · Next.js + FastAPI</span>
+          </a>
+        </div>
+      </div>
+
     </div>
   </section>
 
   <!-- ══════════════════════════════════════
-       EXPERIENCE
+       EXPERIENCE (Interactive Fanned Card Deck + Education)
   ══════════════════════════════════════ -->
-  <section id="experience" class="section section-alt" aria-label="Internship experience and education">
+  <section id="experience" class="section section-alt" aria-label="Experience and education">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">My Journey</span>
+        <span class="eyebrow">04 · EXPERIENCE &amp; LEADERSHIP</span>
         <h2 class="section-title">Experience &amp; Education</h2>
       </div>
 
       <div class="exp-layout">
-
-        <!-- Left: Internships -->
-        <div class="exp-col">
-          <h3 class="exp-col-title"><i class="fa-solid fa-laptop-code"></i> Internship Experience</h3>
-
-          <div class="timeline">
-            <div class="tl-item reveal" id="exp-elevate">
-              <div class="tl-dot bg-blue"></div>
-              <div class="tl-body">
-                <div class="tl-meta">
-                  <span class="tl-badge current">Current</span>
-                  <span class="tl-date">Apr 2026 – Present</span>
-                </div>
-                <h4 class="tl-role">Machine Learning Intern</h4>
-                <p class="tl-company"><i class="fa-solid fa-building"></i> Elevate Labs &nbsp;·&nbsp; Virtual</p>
-                <p class="tl-desc">Working on applied ML projects, model development, and evaluation pipelines in a virtual internship environment.</p>
-              </div>
+        <!-- Left: Interactive Fanned Card Deck (tau-inspired) -->
+        <div class="exp-deck-wrap reveal">
+          <div class="deck-header">
+            <h3 class="exp-col-title"><i class="fa-solid fa-layer-group"></i> Role Deck</h3>
+            <div class="deck-controls">
+              <button type="button" class="deck-btn" id="deck-prev" aria-label="Previous role">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <button type="button" class="deck-btn" id="deck-next" aria-label="Next role">
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
+          </div>
 
-            <div class="tl-item reveal" id="exp-codealpha">
-              <div class="tl-dot bg-violet"></div>
-              <div class="tl-body">
-                <div class="tl-meta">
-                  <span class="tl-date">Jul 2025 – Aug 2025</span>
-                </div>
-                <h4 class="tl-role">Machine Learning Intern</h4>
-                <p class="tl-company"><i class="fa-solid fa-building"></i> Codealpha &nbsp;·&nbsp; Virtual</p>
-                <p class="tl-desc">Developed and optimised ML models for classification and regression tasks as part of structured project assignments.</p>
+          <div class="card-deck" id="card-deck" aria-live="polite">
+            <article class="deck-card" data-index="0">
+              <div class="tl-meta">
+                <span class="tl-badge current">Current</span>
+                <span class="tl-date">2026 – Present</span>
               </div>
-            </div>
+              <h4 class="tl-role">Founder &amp; AI/Web3 Engineer</h4>
+              <p class="tl-company"><i class="fa-solid fa-bolt"></i> Supernova AI Agency · Hyderabad / Remote</p>
+              <p class="tl-desc">Leading architecture and client delivery for AI automation agents, full-stack TypeScript/FastAPI applications, and Web3 prototype engineering.</p>
+              <div class="deck-tags">
+                <span>Agentic AI</span><span>FastAPI</span><span>TypeScript</span><span>Web3</span>
+              </div>
+            </article>
 
-            <div class="tl-item reveal" id="exp-cognifyz">
-              <div class="tl-dot bg-teal"></div>
-              <div class="tl-body">
-                <div class="tl-meta">
-                  <span class="tl-date">Jun 2025 – Jul 2025</span>
-                </div>
-                <h4 class="tl-role">Machine Learning Intern</h4>
-                <p class="tl-company"><i class="fa-solid fa-building"></i> Cognifyz Technologies &nbsp;·&nbsp; Virtual</p>
-                <p class="tl-desc">Applied machine learning techniques to real datasets, focusing on data preprocessing, feature engineering, and model evaluation.</p>
+            <article class="deck-card" data-index="1">
+              <div class="tl-meta">
+                <span class="tl-badge current">Current</span>
+                <span class="tl-date">Apr 2026 – Present</span>
               </div>
-            </div>
+              <h4 class="tl-role">Machine Learning Intern</h4>
+              <p class="tl-company"><i class="fa-solid fa-building"></i> Elevate Labs · Virtual</p>
+              <p class="tl-desc">Building applied ML pipelines, feature engineering workflows, and automated model evaluation suites in a production-oriented internship environment.</p>
+              <div class="deck-tags">
+                <span>Python</span><span>ML Pipelines</span><span>Evaluation</span>
+              </div>
+            </article>
+
+            <article class="deck-card" data-index="2">
+              <div class="tl-meta">
+                <span class="tl-date">Jul 2025 – Aug 2025</span>
+              </div>
+              <h4 class="tl-role">Machine Learning Intern</h4>
+              <p class="tl-company"><i class="fa-solid fa-building"></i> CodeAlpha · Virtual</p>
+              <p class="tl-desc">Developed and optimized supervised classification and regression models, benchmarking scikit-learn and ensemble architectures across structured datasets.</p>
+              <div class="deck-tags">
+                <span>scikit-learn</span><span>XGBoost</span><span>Classification</span>
+              </div>
+            </article>
+
+            <article class="deck-card" data-index="3">
+              <div class="tl-meta">
+                <span class="tl-date">Jun 2025 – Jul 2025</span>
+              </div>
+              <h4 class="tl-role">Machine Learning Intern</h4>
+              <p class="tl-company"><i class="fa-solid fa-building"></i> Cognifyz Technologies · Virtual</p>
+              <p class="tl-desc">Applied statistical preprocessing, outlier detection, and predictive modeling to real-world tabular datasets with structured validation reports.</p>
+              <div class="deck-tags">
+                <span>Data Mining</span><span>Pandas</span><span>Feature Eng</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="deck-dots" id="deck-dots" role="tablist" aria-label="Select role card">
+            <button type="button" class="deck-dot active" data-target="0" aria-label="Role 1"></button>
+            <button type="button" class="deck-dot" data-target="1" aria-label="Role 2"></button>
+            <button type="button" class="deck-dot" data-target="2" aria-label="Role 3"></button>
+            <button type="button" class="deck-dot" data-target="3" aria-label="Role 4"></button>
           </div>
         </div>
 
-        <!-- Right: Education + Achievement -->
-        <div class="exp-col">
+        <!-- Right: Education & Community Leadership -->
+        <div class="exp-col reveal">
           <h3 class="exp-col-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
-          <div class="edu-card reveal" id="edu-btech">
+          <div class="edu-card surface-card" id="edu-btech">
             <div class="edu-icon bg-blue"><i class="fa-solid fa-university"></i></div>
             <div>
-              <h4>B.Tech – AI &amp; Data Science</h4>
-              <p class="edu-inst">Aurora Deemed To Be University</p>
-              <p class="edu-meta">2024 – 2028 &nbsp;|&nbsp; CGPA: <strong>7.38 / 10</strong></p>
+              <h4>B.Tech – CSE (Data Science / AI &amp; DS)</h4>
+              <p class="edu-inst">Aurora Deemed To Be University, Hyderabad</p>
+              <p class="edu-meta">2024 – 2028 (3rd Year) &nbsp;|&nbsp; CGPA: <strong>7.38 / 10</strong></p>
+              <p class="edu-courses">Key Focus: Deep Learning, Data Warehousing &amp; Mining (DWDM), Full-Stack Web Dev (FWD)</p>
             </div>
           </div>
 
-          <!-- Achievement -->
-          <h3 class="exp-col-title mt-lg"><i class="fa-solid fa-trophy"></i> Achievement</h3>
-          <div class="achievement-card reveal" id="achievement-hackfest">
-            <div class="ach-icon">🥈</div>
+          <h3 class="exp-col-title mt-lg"><i class="fa-solid fa-globe"></i> Global Ecosystem &amp; Community</h3>
+          <div class="community-card surface-card">
+            <div class="edu-icon bg-indigo"><i class="fa-solid fa-ethereum"></i></div>
             <div>
-              <h4>Runner-Up — 2nd Prize</h4>
-              <p class="ach-event">Mobius 2K26 HackFest</p>
-              <p class="ach-org">Thiagarajar College</p>
+              <h4>Devcon 8 Mumbai Attendee &amp; Campus Builder</h4>
+              <p class="edu-inst">Ethereum Ecosystem &amp; University Tech Community</p>
+              <p class="edu-meta">Engaged directly with protocol engineers on Ethereum, Layer 2s, and RWA tokenization; actively shipping hackathon prototypes and student builder tooling.</p>
             </div>
-          </div>
-
-          <!-- Certifications -->
-          <h3 class="exp-col-title mt-lg"><i class="fa-solid fa-certificate"></i> Certifications</h3>
-          <div class="certs-list reveal" id="certs-list">
-            <div class="cert-item"><i class="fa-solid fa-check-circle"></i><span>MATLAB Onramp – Machine Learning <em>· 2024</em></span></div>
-            <div class="cert-item"><i class="fa-solid fa-check-circle"></i><span>MATLAB Onramp – Deep Learning <em>· 2024</em></span></div>
-            <div class="cert-item"><i class="fa-solid fa-check-circle"></i><span>IBM – Artificial Intelligence Fundamentals <em>· 2025</em></span></div>
-            <div class="cert-item"><i class="fa-solid fa-check-circle"></i><span>Microsoft – Fundamentals of Generative AI <em>· 2024</em></span></div>
-            <div class="cert-item"><i class="fa-solid fa-check-circle"></i><span>TCS iON – IT Primer &amp; Young Professional <em>· 2025</em></span></div>
-            <div class="cert-item"><i class="fa-solid fa-check-circle"></i><span>Intel AI for All – AI Awareness &amp; Appreciation <em>· 2025</em></span></div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- ══════════════════════════════════════
-       CONTACT
+       HACKATHONS & ACHIEVEMENTS
+  ══════════════════════════════════════ -->
+  <section id="hackathons" class="section" aria-label="Hackathons and achievements">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">05 · HACKATHONS &amp; RECOGNITION</span>
+        <h2 class="section-title">Hackathons &amp; Builder Milestones</h2>
+      </div>
+
+      <div class="hackathon-grid">
+        <div class="hackathon-featured glass-card gradient-border reveal">
+          <div class="hack-top">
+            <span class="hack-trophy">🏆</span>
+            <span class="eyebrow">5x HACKATHON WINNER</span>
+          </div>
+          <h3>Rapid-Shipping Under 24–48h Constraints</h3>
+          <p>Recognized across 5 hackathons—including <strong>Runner-Up (2nd Prize) at Mobius 2K26 HackFest</strong> (Thiagarajar College)—for taking Web3, Agentic AI, and AR products from zero to live deployment.</p>
+          <div class="hack-chips">
+            <span>Mobius 2K26 · 2nd Prize</span>
+            <span>Build in Café 2026</span>
+            <span>AWS Agent Challenges</span>
+            <span>Snap SPECS AR</span>
+          </div>
+        </div>
+
+        <div class="hackathon-featured glass-card gradient-border reveal">
+          <div class="hack-top">
+            <span class="hack-trophy">⛓️</span>
+            <span class="eyebrow">OPEN-SOURCE &amp; WEB3</span>
+          </div>
+          <h3>57+ Public Repositories &amp; Live Prototypes</h3>
+          <p>Actively shipping verifiable smart contracts, DeFAI execution terminals, and defense-in-depth agent frameworks—backed by public GitHub CI workflows and live Vercel deployments.</p>
+          <div class="hack-actions">
+            <a href="https://github.com/JeedimetlaCharan704" target="_blank" rel="noopener" class="proj-link proj-link-primary">
+              <i class="fa-brands fa-github"></i> View GitHub Profile
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CERTIFICATIONS (2-Column Grid)
+  ══════════════════════════════════════ -->
+  <section id="certifications" class="section section-alt" aria-label="Certifications and credentials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">06 · CREDENTIALS</span>
+        <h2 class="section-title">Certifications</h2>
+      </div>
+
+      <div class="certs-grid reveal" id="certs-list">
+        <div class="cert-card surface-card">
+          <div class="cert-card-head">
+            <span class="eyebrow">2025 · IBM</span>
+            <i class="fa-solid fa-check-circle cert-check"></i>
+          </div>
+          <h4>Artificial Intelligence Fundamentals</h4>
+          <p>Foundations of AI systems, supervised learning, and enterprise deployment patterns.</p>
+        </div>
+
+        <div class="cert-card surface-card">
+          <div class="cert-card-head">
+            <span class="eyebrow">2024 · MICROSOFT</span>
+            <i class="fa-solid fa-check-circle cert-check"></i>
+          </div>
+          <h4>Fundamentals of Generative AI</h4>
+          <p>Large language models, prompt architecture, and responsible generative AI principles.</p>
+        </div>
+
+        <div class="cert-card surface-card">
+          <div class="cert-card-head">
+            <span class="eyebrow">2024 · MATHWORKS</span>
+            <i class="fa-solid fa-check-circle cert-check"></i>
+          </div>
+          <h4>MATLAB Onramp – Deep Learning &amp; ML</h4>
+          <p>Neural network training, feature extraction, and classification workflows.</p>
+        </div>
+
+        <div class="cert-card surface-card">
+          <div class="cert-card-head">
+            <span class="eyebrow">2025 · INTEL &amp; TCS ION</span>
+            <i class="fa-solid fa-check-circle cert-check"></i>
+          </div>
+          <h4>Intel AI for All &amp; TCS iON Young Professional</h4>
+          <p>AI awareness, software engineering readiness, and professional technical communication.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CONTACT (Cards + Interactive Message Form)
   ══════════════════════════════════════ -->
   <section id="contact" class="section" aria-label="Contact details">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">Get in Touch</span>
-        <h2 class="section-title">Contact Me</h2>
-        <p class="section-desc">Open to internships, collaborations, and AI/ML projects. Reach out anytime!</p>
+        <span class="eyebrow">07 · GET IN TOUCH</span>
+        <h2 class="section-title">Let's Build Together</h2>
+        <p class="section-desc">Open to high-ownership engineering internships in Web3, Tokenization, and Agentic AI—remote or relocation.</p>
       </div>
 
-      <div class="contact-grid">
-        <a href="mailto:jeedimetlacharan213@gmail.com" class="contact-card reveal" id="contact-email">
-          <div class="contact-icon bg-rose"><i class="fa-solid fa-envelope"></i></div>
-          <div class="contact-details">
-            <span class="contact-label">Email</span>
-            <span class="contact-value">jeedimetlacharan213@gmail.com</span>
-          </div>
-          <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
-        </a>
+      <div class="contact-split">
+        <div class="contact-grid">
+          <a href="mailto:jeedimetlacharan213@gmail.com" class="contact-card surface-card reveal" id="contact-email">
+            <div class="contact-icon bg-blue"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-details">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">jeedimetlacharan213@gmail.com</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+          </a>
 
-        <a href="tel:+916305321043" class="contact-card reveal" id="contact-phone">
-          <div class="contact-icon bg-green"><i class="fa-solid fa-phone"></i></div>
-          <div class="contact-details">
-            <span class="contact-label">Phone</span>
-            <span class="contact-value">+91 6305321043</span>
-          </div>
-          <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
-        </a>
+          <a href="https://www.linkedin.com/in/jeedimetla-charan-089a83339" target="_blank" rel="noopener" class="contact-card surface-card reveal" id="contact-linkedin">
+            <div class="contact-icon bg-indigo"><i class="fa-brands fa-linkedin-in"></i></div>
+            <div class="contact-details">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">Jeedimetla Charan</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+          </a>
 
-        <a href="https://www.linkedin.com/in/jeedimetla-charan-089a83339" target="_blank" rel="noopener" class="contact-card reveal" id="contact-linkedin">
-          <div class="contact-icon bg-blue"><i class="fa-brands fa-linkedin-in"></i></div>
-          <div class="contact-details">
-            <span class="contact-label">LinkedIn</span>
-            <span class="contact-value">Charan J</span>
-          </div>
-          <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
-        </a>
+          <a href="https://github.com/JeedimetlaCharan704" target="_blank" rel="noopener" class="contact-card surface-card reveal" id="contact-github">
+            <div class="contact-icon bg-dark"><i class="fa-brands fa-github"></i></div>
+            <div class="contact-details">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">JeedimetlaCharan704</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+          </a>
 
-        <a href="https://github.com/JeedimetlaCharan704" target="_blank" rel="noopener" class="contact-card reveal" id="contact-github">
-          <div class="contact-icon bg-dark"><i class="fa-brands fa-github"></i></div>
-          <div class="contact-details">
-            <span class="contact-label">GitHub</span>
-            <span class="contact-value">Charan J</span>
-          </div>
-          <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
-        </a>
-      </div>
+          <a href="https://t.me/charan_jeedimetla" target="_blank" rel="noopener" class="contact-card surface-card reveal" id="contact-telegram">
+            <div class="contact-icon bg-teal"><i class="fa-brands fa-telegram"></i></div>
+            <div class="contact-details">
+              <span class="contact-label">Telegram / Phone</span>
+              <span class="contact-value">@charan_jeedimetla · +91 6305321043</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square contact-arrow"></i>
+          </a>
+        </div>
 
-      <div class="contact-cta reveal">
-        <a href="mailto:jeedimetlacharan213@gmail.com" class="btn btn-primary btn-lg" id="btn-email-cta">
-          <i class="fa-solid fa-paper-plane"></i> Send Me an Email
-        </a>
-        <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-resume btn-lg" id="btn-resume-cta">
-          <i class="fa-solid fa-download"></i> Download Resume
-        </a>
-        <a href="https://www.linkedin.com/in/jeedimetla-charan-089a83339" target="_blank" rel="noopener" class="btn btn-ghost btn-lg" id="btn-linkedin-cta">
-          <i class="fa-brands fa-linkedin-in"></i> Connect on LinkedIn
-        </a>
+        <!-- Interactive Contact Form (tau-inspired) -->
+        <form class="contact-form surface-card reveal" id="contact-form">
+          <div class="form-row">
+            <label for="cf-name">Your Name</label>
+            <input type="text" id="cf-name" name="name" placeholder="Alex Rivera" required />
+          </div>
+          <div class="form-row">
+            <label for="cf-email">Your Email</label>
+            <input type="email" id="cf-email" name="email" placeholder="alex@protocol.xyz" required />
+          </div>
+          <div class="form-row">
+            <label for="cf-message">Your Message</label>
+            <textarea id="cf-message" name="message" rows="4" placeholder="Tell me about the internship, protocol, or AI build..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
 
   <!-- ══════════════════════════════════════
-       FOOTER
+       FOOTER (Dark Slate Anchor + Open to Work Pill)
   ══════════════════════════════════════ -->
   <footer id="footer" aria-label="Footer">
     <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <span class="footer-logo">Charan J</span>
-          <p class="footer-tagline">Building intelligent solutions, one commit at a time.</p>
+      <div class="footer-center">
+        <span class="footer-status-pill">
+          <span class="pulse-dot"></span> Open to Work · Web3 &amp; Agentic AI Internships
+        </span>
+        <span class="footer-logo">Charan J<span class="dot-accent">.</span></span>
+        <p class="footer-tagline">Engineering invariant-safe smart contracts &amp; autonomous AI systems.</p>
+
+        <div class="footer-nav-links">
+          <a href="#projects">Work</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#hackathons">Hackathons</a>
+          <a href="#contact">Contact</a>
         </div>
+
         <div class="footer-links">
-          <a href="mailto:jeedimetlacharan213@gmail.com" id="footer-email-link" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-          <a href="https://www.linkedin.com/in/jeedimetla-charan-089a83339" target="_blank" rel="noopener" id="footer-linkedin-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://github.com/JeedimetlaCharan704" target="_blank" rel="noopener" id="footer-github-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="resume.pdf" target="_blank" rel="noopener" id="footer-resume-link" aria-label="Download Resume"><i class="fa-solid fa-file-arrow-down"></i></a>
+          <a href="https://github.com/JeedimetlaCharan704" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/jeedimetla-charan-089a83339" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://t.me/charan_jeedimetla" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="mailto:jeedimetlacharan213@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          <a href="resume.pdf" target="_blank" rel="noopener" aria-label="Download Resume"><i class="fa-solid fa-file-arrow-down"></i></a>
         </div>
+
+        <p class="footer-location">Hyderabad, India · Open to Remote / Global Relocation</p>
       </div>
+
       <div class="footer-bottom">
-        <p>© 2026 Charan J | Built with AI &amp; Creativity</p>
+        <p>© 2026 Jeedimetla Charan (Charan J) · Web3 × Agentic AI Portfolio</p>
       </div>
     </div>
   </footer>
