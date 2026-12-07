@@ -175,7 +175,7 @@
           </div>
           <div class="divider-v"></div>
           <div class="stat">
-            <span class="stat-num">7.38</span>
+            <span class="stat-num">8.3</span>
             <span class="stat-label">CGPA</span>
           </div>
         </div>
@@ -289,7 +289,7 @@
       <div class="skills-columns">
         <!-- Column 1: Blockchain & Tokenization -->
         <div class="skill-group surface-card reveal">
-          <h3 class="skill-group-title"><i class="fa-solid fa-link"></i> Blockchain &amp; Tokenization</h3>
+          <h3 class="skill-group-title" role="button" tabindex="0" aria-expanded="false"><span><i class="fa-solid fa-link"></i> Blockchain &amp; Tokenization</span><span class="skill-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span></h3>
           <div class="skill-tags">
             <button type="button" class="skill-pill" data-cat="Web3 Primary" data-note="Writing gas-aware, security-hardened smart contracts and vault architectures.">Solidity</button>
             <button type="button" class="skill-pill" data-cat="Web3 Testing" data-note="Fuzz testing, invariant verification, and mainnet fork simulation via Forge & Anvil.">Foundry</button>
@@ -303,7 +303,7 @@
 
         <!-- Column 2: Agentic AI & Data Science -->
         <div class="skill-group surface-card reveal">
-          <h3 class="skill-group-title"><i class="fa-solid fa-brain"></i> Agentic AI &amp; ML</h3>
+          <h3 class="skill-group-title" role="button" tabindex="0" aria-expanded="false"><span><i class="fa-solid fa-brain"></i> Agentic AI &amp; ML</span><span class="skill-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span></h3>
           <div class="skill-tags">
             <button type="button" class="skill-pill" data-cat="AI Orchestration" data-note="Stateful cyclic agent graphs, tool-calling loops, and multi-agent handoffs.">LangGraph</button>
             <button type="button" class="skill-pill" data-cat="Core Language" data-note="Primary runtime for multi-agent swarms, FastAPI backends, and ML/DL pipelines.">Python</button>
@@ -317,7 +317,7 @@
 
         <!-- Column 3: Full-Stack, Cloud & Tooling -->
         <div class="skill-group surface-card reveal">
-          <h3 class="skill-group-title"><i class="fa-solid fa-layer-group"></i> Full-Stack &amp; Infra</h3>
+          <h3 class="skill-group-title" role="button" tabindex="0" aria-expanded="false"><span><i class="fa-solid fa-layer-group"></i> Full-Stack &amp; Infra</span><span class="skill-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span></h3>
           <div class="skill-tags">
             <button type="button" class="skill-pill" data-cat="Frontend" data-note="Type-safe interfaces for DeFAI terminals, audit dashboards, and Supernova AI.">TypeScript &amp; Next.js</button>
             <button type="button" class="skill-pill" data-cat="Backend APIs" data-note="High-concurrency async APIs powering agent pipelines and real-time telemetry.">FastAPI</button>
@@ -776,7 +776,7 @@
             <div>
               <h4>B.Tech – CSE (Data Science / AI &amp; DS)</h4>
               <p class="edu-inst">Aurora Deemed To Be University, Hyderabad</p>
-              <p class="edu-meta">2024 – 2028 (3rd Year) &nbsp;|&nbsp; CGPA: <strong>7.38 / 10</strong></p>
+              <p class="edu-meta">2024 – 2028 (3rd Year) &nbsp;|&nbsp; CGPA: <strong>8.3 / 10</strong></p>
               <p class="edu-courses">Key Focus: Deep Learning, Data Warehousing &amp; Mining (DWDM), Full-Stack Web Dev (FWD)</p>
             </div>
           </div>
@@ -848,6 +848,15 @@
         <h2 class="section-title">Certifications</h2>
       </div>
 
+      <!-- Mobile Deck Navigation (hidden on desktop) -->
+      <div class="deck-header cert-deck-header">
+        <h3 class="exp-col-title"><i class="fa-solid fa-certificate"></i> Verified Credentials</h3>
+        <div class="deck-controls">
+          <button type="button" class="deck-btn" id="cert-prev" aria-label="Previous certification"><i class="fa-solid fa-arrow-left"></i></button>
+          <button type="button" class="deck-btn" id="cert-next" aria-label="Next certification"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
       <div class="certs-grid reveal" id="certs-list">
         <div class="cert-card surface-card">
           <div class="cert-card-head">
@@ -884,6 +893,13 @@
           <h4>Intel AI for All &amp; TCS iON Young Professional</h4>
           <p>AI awareness, software engineering readiness, and professional technical communication.</p>
         </div>
+      </div>
+
+      <div class="deck-dots cert-deck-dots" id="cert-dots" role="tablist" aria-label="Certification deck pagination">
+        <button type="button" class="deck-dot active" data-target="0" aria-label="Certification 1"></button>
+        <button type="button" class="deck-dot" data-target="1" aria-label="Certification 2"></button>
+        <button type="button" class="deck-dot" data-target="2" aria-label="Certification 3"></button>
+        <button type="button" class="deck-dot" data-target="3" aria-label="Certification 4"></button>
       </div>
     </div>
   </section>

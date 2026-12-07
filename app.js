@@ -725,3 +725,81 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     }
   });
 });
+
+/* ─── 12. Mobile Skills Accordion (<= 768px only) ────────── */
+(function initMobileSkillsAccordion() {
+  const groups = Array.from(document.querySelectorAll('#skills .skill-group'));
+  if (!groups.length) return;
+  const mq = window.matchMedia('(max-width: 768px)');
+
+  groups.forEach((group) => {
+    const title = group.querySelector('.skill-group-title');
+    if (!title) return;
+
+    const toggle = () => {
+      if (!mq.matches) return;
+      const willOpen = !group.classList.contains('is-open');
+      groups.forEach((g) => {
+        g.classList.remove('is-open');
+        const t = g.querySelector('.skill-group-title');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        group.classList.add('is-open');
+        title.setAttribute('aria-expanded', 'true');
+      }
+    };
+
+    title.addEventListener('click', toggle);
+    title.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && mq.matches) {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+})();
+
+/* ─── 13. Mobile Certifications Card Deck (<= 768px) ─────── */
+(function initMobileCertDeck() {
+  const cards = Array.from(document.querySelectorAll('#certs-list .cert-card'));
+  const dots = Array.from(document.querySelectorAll('#cert-dots .deck-dot'));
+  const prevBtn = document.getElementById('cert-prev');
+  const nextBtn = document.getElementById('cert-next');
+  if (!cards.length) return;
+
+  let active = 0;
+
+  function renderCertDeck() {
+    const total = cards.length;
+    cards.forEach((card, i) => {
+      const offset = (i - active + total) % total;
+      card.classList.remove('is-active', 'is-next-1', 'is-next-2', 'is-hidden-back');
+      if (offset === 0) card.classList.add('is-active');
+      else if (offset === 1) card.classList.add('is-next-1');
+      else if (offset === 2) card.classList.add('is-next-2');
+      else card.classList.add('is-hidden-back');
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === active);
+      dot.setAttribute('aria-selected', String(i === active));
+    });
+  }
+
+  prevBtn?.addEventListener('click', () => {
+    active = (active - 1 + cards.length) % cards.length;
+    renderCertDeck();
+  });
+  nextBtn?.addEventListener('click', () => {
+    active = (active + 1) % cards.length;
+    renderCertDeck();
+  });
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      active = Number(dot.dataset.target || 0);
+      renderCertDeck();
+    });
+  });
+
+  renderCertDeck();
+})();
